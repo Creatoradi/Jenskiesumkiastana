@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GULBANU | Стильные сумки и бижутерия</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --nude: #F5E6E0;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --accent-pink: #f8d7da;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Навигация */
+        header {
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--nude);
+        }
+
+        .logo { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.5rem; 
+            letter-spacing: 2px;
+            color: var(--dark);
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #fff5f2 0%, #f5e6e0 100%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .hero p { font-weight: 300; margin-bottom: 30px; letter-spacing: 1px; }
+
+        .btn-gold {
+            background: var(--dark);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 0; /* Квадратные кнопки выглядят дороже */
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border: 1px solid var(--dark);
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--dark);
+        }
+
+        /* Преимущества */
+        .benefits {
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            background: var(--white);
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .benefit-item i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .benefit-item span { font-size: 0.8rem; display: block; font-weight: 600; }
+
+        /* Каталог превью */
+        .catalog-preview {
+            padding: 40px 20px;
+        }
+
+        .product-card {
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        /* Кнопки связи */
+        .contact-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .contact-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        .wa-btn { background: #25D366; }
+        .ph-btn { background: #000; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        /* Футер */
+        footer {
+            background: #f9f9f9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--nude);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GULBANU</div>
+        <a href="tel:+77029751173" style="color:var(--dark); text-decoration:none;"><i class="fa fa-phone"></i></a>
+    </header>
+
+    <section class="hero">
+        <div data-aos="fade-up">
+            <p>NEW COLLECTION</p>
+            <h1>Стиль в каждой <br>детали</h1>
+            <p>Трендовые сумки и бижутерия <br>для твоего образа</p>
+            <a href="https://wa.me/77029751173" class="btn-gold">В каталог</a>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefit-item" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-gem"></i>
+            <span>Premium качество</span>
+        </div>
+        <div class="benefit-item" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Быстрая доставка</span>
+        </div>
+        <div class="benefit-item" data-aos="fade-up" data-aos-delay="300">
+            <i class="fa-solid fa-gift"></i>
+            <span>Идеально для подарка</span>
+        </div>
+    </section>
+
+    <section class="catalog-preview">
+        <h2 style="text-align:center; font-family:'Playfair Display'; margin-bottom:30px;">Тренды сезона</h2>
+        
+        <div class="product-card" data-aos="fade-right">
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="product-info">
+                <h3>Кожаные сумочки</h3>
+                <a href="https://wa.me/77029751173" style="color:var(--gold); font-size: 0.8rem; font-weight:700;">УЗНАТЬ ЦЕНУ</a>
+            </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-left">
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1535633302704-b02f4f69796e?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="product-info">
+                <h3>Элитная бижутерия</h3>
+                <a href="https://wa.me/77029751173" style="color:var(--gold); font-size: 0.8rem; font-weight:700;">УЗНАТЬ ЦЕНУ</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 20px; text-align:center; background:var(--nude);">
+        <h2 style="font-family:'Playfair Display';">Добавь акцент в свой образ</h2>
+        <p style="margin: 20px 0;">Свяжитесь с нами для индивидуального подбора аксессуаров</p>
+        <a href="https://wa.me/77029751173" class="btn-gold" style="background: white; color: black; border: none;">Написать в WhatsApp</a>
+    </section>
+
+    <footer>
+        <p><b>Гульбану</b></p>
+        <p>Тел: +7 702 975 11 73</p>
+        <div style="margin-top: 20px; font-size: 0.7rem; color: #999;">
+            © 2025 Все права защищены
+        </div>
+    </footer>
+
+    <div class="contact-widget">
+        <a href="tel:+77029751173" class="contact-btn ph-btn">
+            <i class="fa fa-phone"></i>
+        </a>
+        <a href="https://wa.me/77029751173" class="contact-btn wa-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: false,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
